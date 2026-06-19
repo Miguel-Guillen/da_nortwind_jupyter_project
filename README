@@ -1,0 +1,63 @@
+# Análisis de ventas y rentabilidad — Proyecto Northwind
+
+**Tecnologías:** Python (pandas, numpy), Jupyter Notebook
+
+---
+
+## Descripción del proyecto
+
+Analicé cuatro datasets de la base de datos ficticia Northwind, una empresa distribuidora de alimentos con clientes en 21 países. El objetivo fue limpiar los datos y calcular KPIs clave de ventas para entender el comportamiento de ingresos, el impacto de los descuentos y el desempeño por producto.
+
+Los datasets utilizados fueron:
+
+- `nortwind_orders.csv` — líneas de pedido con precios, cantidades y descuentos aplicados
+- `nortwind_products.csv` — catálogo de productos, stock y categoría
+- `nortwind_customer.csv` — información de clientes por país
+- `nortwind_categories.csv` — categorías de producto con descripción
+
+---
+
+## Objetivos principales
+
+- Auditar y limpiar los cuatro datasets antes del análisis.
+- Calcular KPIs de rentabilidad: revenue total, revenue neto y ticket promedio.
+- Cuantificar el impacto económico de los descuentos aplicados.
+- Identificar los productos más vendidos.
+
+---
+
+## Responsabilidades y tareas clave
+
+### Preparación y limpieza de datos
+
+- Auditoría de nulos, duplicados y tipos de dato en los cuatro datasets mediante función reutilizable.
+- Conversión de la columna `OrderDate` al formato datetime para su correcta manipulación.
+- Imputación de valores nulos en `ShipRegion` con la etiqueta `'Desconocido'`, dado que eliminar esos registros implicaría perder órdenes válidas.
+
+### Cálculo de KPIs de ventas
+
+- Revenue bruto calculado como `UnitPrice × Quantity`.
+- Revenue neto calculado aplicando el descuento por línea: `UnitPrice × Quantity × (1 - Discount)`.
+- Cuantificación del impacto total de los descuentos como diferencia entre revenue bruto y neto.
+- Ticket promedio y cantidad promedio de unidades calculados agrupando por `OrderId`.
+- Identificación de la compra más cara por orden.
+
+### Análisis de productos
+
+- Merge entre órdenes y catálogo de productos mediante `ProductId`.
+- Ranking de productos más vendidos por volumen de unidades y por revenue neto generado.
+
+---
+
+## Herramientas utilizadas
+
+- **Python:** pandas, numpy
+- **Jupyter Notebook**
+
+---
+
+## Resultados destacados
+
+- El 39% de las líneas de pedido tienen algún descuento aplicado, con un impacto económico medible sobre el revenue total.
+- Existe una diferencia marcada entre el producto más vendido por unidades y el que genera mayor revenue, lo que refleja diferencias de precio entre categorías.
+- La orden más cara supera significativamente el ticket promedio, evidenciando concentración en algunos pedidos de alto valor.
